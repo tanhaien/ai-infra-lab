@@ -91,6 +91,29 @@
           "legendFormat": "Temp (°C)"
         }
       ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Triton Avg Batch Size (add_sub)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prom-gpu-lab" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "max": 8
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "prom-gpu-lab" },
+          "expr": "sum(rate(nv_inference_count{model=\"add_sub\"}[1m])) / clamp_min(sum(rate(nv_inference_exec_count{model=\"add_sub\"}[1m])), 1e-9)",
+          "legendFormat": "Avg Batch Size"
+        }
+      ]
     }
   ]
 }

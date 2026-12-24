@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Triton Dynamic Batching animation">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <style>
+      .t { font: 700 22px system-ui, sans-serif; fill: #f8fafc; }
+      .s { font: 500 13.5px system-ui, sans-serif; fill: #94a3b8; }
+      .lbl { font: 700 14px system-ui, sans-serif; fill: #e2e8f0; }
+      .val { font: 700 13px monospace; fill: #a3e635; }
+      @keyframes moveReq {
+        0% { transform: translateX(0px); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateX(280px); opacity: 0; }
+      }
+      @keyframes batchPulse {
+        0%, 100% { stroke: #334155; fill: #1e293b; }
+        50% { stroke: #76b900; fill: #1a2e05; }
+      }
+      .req { animation: moveReq 2.2s ease-in-out infinite; }
+      .req2 { animation: moveReq 2.2s ease-in-out 0.6s infinite; }
+      .req3 { animation: moveReq 2.2s ease-in-out 1.2s infinite; }
+      .gpu-box { animation: batchPulse 2.2s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="420" rx="18" fill="url(#bg2)"/>
+  <text x="36" y="46" class="t">Triton Dynamic Batching — 16 Requests -> 3 GPU Executions</text>
+  <text x="36" y="70" class="s">preferred_batch_size: [4, 8] · max_queue_delay: 50 ms · avg_batch_size: 5.33 · p50: 16.8 ms</text>
+
+  <!-- Clients -->
+  <rect x="36" y="112" width="230" height="254" rx="12" fill="#0f172a" stroke="#38bdf8"/>
+  <text x="151" y="142" text-anchor="middle" class="lbl">⚡ 16 Concurrent Clients</text>
+  <text x="151" y="164" text-anchor="middle" class="s">HTTP POST /v2/models/add_sub/infer</text>
+  <text x="56" y="210" class="s">• shape: [1, 16], FP32</text>
+  <text x="56" y="236" class="s">• without batching: 16 GPU runs</text>
+  <text x="56" y="262" class="s">• with batching:   3 GPU runs</text>
+
+  <!-- Queue -->
+  <rect x="346" y="112" width="350" height="254" rx="12" fill="#0f172a" stroke="#f59e0b"/>
+  <text x="521" y="142" text-anchor="middle" class="lbl">🚌 Queue &amp; Delay Window</text>
+  <text x="521" y="164" text-anchor="middle" class="s">avg_queue = 6.75 ms (holds shuttle briefly)</text>
+
+  <g class="req">
+    <rect x="276" y="200" width="58" height="26" rx="6" fill="#0284c7"/>
+    <text x="305" y="218" text-anchor="middle" class="val" style="fill:#fff">req</text>
+  </g>
+  <g class="req2">
+    <rect x="276" y="238" width="58" height="26" rx="6" fill="#0ea5e9"/>
+    <text x="305" y="256" text-anchor="middle" class="val" style="fill:#fff">req</text>
+  </g>
+  <g class="req3">
+    <rect x="276" y="276" width="58" height="26" rx="6" fill="#38bdf8"/>
+    <text x="305" y="294" text-anchor="middle" class="val" style="fill:#090d16">req</text>
+  </g>
+
+  <rect x="372" y="198" width="298" height="122" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-dasharray="6 4"/>
+  <text x="521" y="232" text-anchor="middle" class="lbl">Assembled Batches (up to 8)</text>
+  <text x="521" y="260" text-anchor="middle" class="val">Batch #1  |  Batch #2  |  Batch #3</text>
+  <text x="521" y="290" text-anchor="middle" class="s">nv_inference_count = 16  /  exec_count = 3</text>
+
+  <!-- GPU Execution -->
+  <rect x="780" y="112" width="384" height="254" rx="12" stroke-width="2" class="gpu-box"/>
+  <text x="972" y="142" text-anchor="middle" class="lbl">🔥 GTX 1050 Ti (ONNX Runtime)</text>
+  <text x="972" y="164" text-anchor="middle" class="s">avg_compute = 0.10 ms per request</text>
+  <text x="804" y="216" class="val">✓ total wall time: 23.4 ms</text>
+  <text x="804" y="246" class="val">✓ p50: 16.8 ms · p95: 19.9 ms</text>
+  <text x="804" y="276" class="val">✓ max: 20.6 ms</text>
+  <text x="804" y="316" class="s">Scraped every 5s by Prometheus :8002</text>
+
+  <line x1="704" y1="239" x2="772" y2="239" stroke="#76b900" stroke-width="3"/>
+  <polygon points="772,233 784,239 772,245" fill="#76b900"/>
+  <text x="36" y="396" class="s">Embed directly in GitHub README, slides, or LinkedIn posts as an animated SVG vector diagram.</text>
+</svg>

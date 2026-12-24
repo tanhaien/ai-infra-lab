@@ -3,4 +3,8 @@ platform: "onnxruntime_onnx"
 max_batch_size: 8
 input [{ name: "INPUT0", data_type: TYPE_FP32, dims: [ 16 ] }]
 output [{ name: "OUTPUT0", data_type: TYPE_FP32, dims: [ 16 ] }]
+dynamic_batching {
+  preferred_batch_size: [ 4, 8 ]
+  max_queue_delay_microseconds: 50000
+}
 instance_group [{ count: 1, kind: KIND_GPU }]

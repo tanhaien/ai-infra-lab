@@ -8,32 +8,45 @@ Built with **Infra-as-Code** and **Docs-as-Code** principles—every Docker Comp
 
 ---
 
-## System Architecture
+## Visual Architecture & Telemetry
+
+For animated SVG diagrams ready to embed in READMEs, LinkedIn posts, or slide decks, see [docs/diagrams/architecture-animated.svg](docs/diagrams/architecture-animated.svg) and [docs/diagrams/dynamic-batching-animated.svg](docs/diagrams/dynamic-batching-animated.svg).
 
 ```mermaid
 flowchart LR
-    subgraph GPU["GPU Compute Node (Tailscale) — GTX 1050 Ti 4GB (sm_61)"]
-        NV["NVIDIA Driver + Container Toolkit"]
-        EXP["gpu-exporter :9835\n(nvidia_smi_* metrics)"]
-        TRI["Triton Server 24.07\nHTTP :8000 | gRPC :8001 | Metrics :8002"]
+    subgraph GPU["🖥️ GPU Compute Node (Tailscale) — GTX 1050 Ti 4GB (sm_61)"]
+        direction TB
+        NV["⚙️ NVIDIA Driver + Container Toolkit"]
+        EXP["📡 gpu-exporter :9835\n(nvidia_smi_* metrics)"]
+        TRI["🚀 Triton Server 24.07\nHTTP :8000 | gRPC :8001 | Metrics :8002"]
         NV --> EXP
         NV --> TRI
     end
 
-    subgraph CTRL["Control & Monitoring Plane"]
-        PROM["Prometheus :9090\n5s scrape interval"]
-        GRAF["Grafana :3000\nProvisioned via YAML/JSON"]
+    subgraph CTRL["🎛️ Control & Monitoring Plane"]
+        direction TB
+        PROM["📈 Prometheus :9090\n5s scrape interval"]
+        GRAF["📊 Grafana :3000\nProvisioned via YAML/JSON"]
         PROM -->|http://prom:9090| GRAF
     end
 
-    subgraph CLIENT["Client Workstation"]
-        UI["Grafana UI\nlocalhost:3000 (SSH -L)"]
+    subgraph CLIENT["💻 Client Workstation"]
+        UI["🌐 Grafana UI\nlocalhost:3000 (SSH -L)"]
     end
 
-    EXP -->|Tailscale Mesh| PROM
-    TRI -->|Tailscale :8002/metrics| PROM
-    GRAF -->|SSH Tunnel| UI
+    EXP ==>|Tailscale Mesh| PROM
+    TRI ==>|Tailscale :8002/metrics| PROM
+    GRAF -.->|SSH Tunnel| UI
 ```
+
+### Latest Verified Benchmark (Stage 02B — Dynamic Batching)
+
+| Metric | Value | Notes |
+| :--- | :--- | :--- |
+| **Total Wall Time** | `23.4 ms` | 16 concurrent requests, 16 workers |
+| **p50 / p95 / max Latency** | `16.8 ms` / `19.9 ms` / `20.6 ms` | `preferred_batch_size: [4, 8]`, `50 ms` queue delay cap |
+| **Executions (`delta_exec`)** | `3` (for `16` requests) | **`avg_batch_size = 5.33`** |
+| **Queue / Compute Avg** | `6.75 ms` / `0.10 ms` | Measured directly from Triton `:8002/metrics` |
 
 ### Engineering Highlights
 
@@ -51,7 +64,7 @@ flowchart LR
 | **Stage 00** | Docker GPU passthrough (`nvidia-container-toolkit`) & `sm_61` verification | GPU Node | Completed | [stage-00-gpu-docker/](stage-00-gpu-docker/README.md) |
 | **Stage 01** | Off-node Monitoring Stack: Prometheus + Grafana Provisioning-as-Code | Control Plane | Completed | [stage-01-monitoring/](stage-01-monitoring/README.md) |
 | **Stage 02A** | Triton Inference Server (`24.07-py3`) + ONNX Runtime (`ir_version=10`) | GPU Node | Completed | [stage-02-triton/](stage-02-triton/README.md) |
-| **Stage 02B** | Dynamic Batching (`[4, 8]`) + Triton `:8002` metrics in Grafana | Both Nodes | In Progress | [stage-02-triton/](stage-02-triton/README.md) |
+| **Stage 02B** | Dynamic Batching (`[4, 8]`) + Triton `:8002` metrics in Grafana (`avg_batch=5.33`) | Both Nodes | Benchmarked | [stage-02-triton/](stage-02-triton/README.md) |
 | **Stage 02C** | 4GB VRAM ceiling stress test & thermal throttling analysis | GPU Node | Planned | — |
 
 ---
@@ -66,7 +79,7 @@ ai-infra-lab/
 ├── docs/
 │   ├── architecture.md          # Control/Compute plane design & GTX 1050 Ti constraints
 │   ├── troubleshooting.md       # Real-world Bug Postmortems (symptom -> root cause -> fix)
-│   └── diagrams/                # Standalone Mermaid (.mmd) diagram sources
+│   └── diagrams/                # Mermaid (.mmd) + animated SVG diagrams for README/LinkedIn
 ├── journal/                     # Dated engineering learning logs
 ├── stage-00-gpu-docker/         # Stage 00: GPU passthrough verification
 ├── stage-01-monitoring/         # Stage 01: Prometheus template + Grafana provisioning
@@ -99,6 +112,7 @@ make bench-triton
 ## Documentation & Logs
 
 * **Architecture & Hardware Notes:** [docs/architecture.md](docs/architecture.md)
+* **Animated Diagrams (LinkedIn / Portfolio Ready):** [docs/diagrams/architecture-animated.svg](docs/diagrams/architecture-animated.svg) · [docs/diagrams/dynamic-batching-animated.svg](docs/diagrams/dynamic-batching-animated.svg)
 * **Bug Postmortems (5 Real Incidents):** [docs/troubleshooting.md](docs/troubleshooting.md)
 * **Learning Journal:** [journal/README.md](journal/README.md)
 

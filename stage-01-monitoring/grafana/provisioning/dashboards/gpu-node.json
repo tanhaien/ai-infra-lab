@@ -1,0 +1,96 @@
+{
+  "id": null,
+  "uid": "gpu-node-overview",
+  "title": "GPU Node — GTX 1050 Ti (4GB)",
+  "timezone": "browser",
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "version": 1,
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "VRAM Used vs Total (MiB)",
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prom-gpu-lab" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "mebibytes",
+          "min": 0,
+          "max": 4096
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "prom-gpu-lab" },
+          "expr": "nvidia_smi_memory_used_bytes / 1024 / 1024",
+          "legendFormat": "VRAM Used (MiB)"
+        },
+        {
+          "refId": "B",
+          "datasource": { "type": "prometheus", "uid": "prom-gpu-lab" },
+          "expr": "nvidia_smi_memory_total_bytes / 1024 / 1024",
+          "legendFormat": "VRAM Total (MiB)"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "GPU & Memory Util (%)",
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prom-gpu-lab" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "min": 0,
+          "max": 100
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "prom-gpu-lab" },
+          "expr": "nvidia_smi_utilization_gpu_ratio * 100",
+          "legendFormat": "GPU Compute %"
+        },
+        {
+          "refId": "B",
+          "datasource": { "type": "prometheus", "uid": "prom-gpu-lab" },
+          "expr": "nvidia_smi_utilization_memory_ratio * 100",
+          "legendFormat": "Mem Controller %"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "GPU Temperature (°C)",
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prom-gpu-lab" },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "celsius",
+          "min": 20,
+          "max": 90
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "prometheus", "uid": "prom-gpu-lab" },
+          "expr": "nvidia_smi_temperature_gpu",
+          "legendFormat": "Temp (°C)"
+        }
+      ]
+    }
+  ]
+}

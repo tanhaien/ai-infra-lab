@@ -1,0 +1,31 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*venv*/
+
+# Model weights & binary artifacts (re-generate via stage-02-triton/scripts/)
+*.onnx
+*.engine
+*.plan
+*.trt
+*.pt
+*.pth
+*.safetensors
+*.gguf
+*.bin
+
+# Secrets, local environment, & rendered configs
+.env
+.env.*
+!.env.example
+stage-01-monitoring/prometheus.yml
+*.pem
+*.key
+
+# Runtime data & OS files
+*.log
+prometheus_data/
+grafana_data/
+.DS_Store

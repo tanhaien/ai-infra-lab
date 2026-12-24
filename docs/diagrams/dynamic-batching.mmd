@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant C as 16 Concurrent Clients
+    participant Q as Triton Dynamic Batcher Queue
+    participant G as GTX 1050 Ti (ONNX Runtime)
+    participant M as Triton Metrics (:8002)
+    participant P as Prometheus -> Grafana
+
+    C->>Q: 16 requests (shape [1, 16])
+    Note over Q: preferred_batch_size: [4, 8]<br/>max_queue_delay: 50,000 us (50ms)
+    Q->>G: Batch #1 (size up to 8)
+    G-->>Q: Output #1
+    Q->>G: Batch #2 (size up to 8)
+    G-->>Q: Output #2
+    Q-->>C: 16 responses
+
+    G->>M: nv_inference_count += 16<br/>nv_inference_exec_count += 2..5
+    M->>P: Avg Batch Size = rate(count) / rate(exec_count)

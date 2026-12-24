@@ -1,0 +1,30 @@
+flowchart LR
+    subgraph GPU["GPU Compute Node (Tailscale) — GTX 1050 Ti 4GB"]
+        HW["GPU Hardware (sm_61)"]
+        DRV["NVIDIA Driver + Container Toolkit"]
+        EXP["gpu-exporter :9835"]
+        TRI["Triton Server 24.07\n:8000 HTTP | :8001 gRPC | :8002 Metrics"]
+        REPO["~/triton-lab/model_repo\nadd_sub/config.pbtxt + 1/model.onnx"]
+
+        HW --> DRV
+        DRV --> EXP
+        DRV --> TRI
+        REPO -.->|bind mount /models| TRI
+    end
+
+    subgraph CTRL["Control & Monitoring Plane"]
+        PROM["Prometheus :9090"]
+        GRAF["Grafana :3000"]
+        PROV["grafana/provisioning/\nYAML + JSON"]
+
+        PROV -.->|bind mount :ro| GRAF
+        PROM -->|PromQL| GRAF
+    end
+
+    subgraph CLIENT["Client Workstation"]
+        BROWSER["Browser localhost:3000"]
+    end
+
+    EXP -->|Tailscale scrape 5s| PROM
+    TRI -->|Tailscale :8002 scrape 5s| PROM
+    GRAF -->|SSH -L 3000:127.0.0.1:3000| BROWSER

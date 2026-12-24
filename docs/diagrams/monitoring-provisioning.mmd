@@ -1,0 +1,10 @@
+flowchart TD
+    COMPOSE["docker-compose.yml\nvolumes: ./grafana/provisioning:/etc/grafana/provisioning:ro"]
+    DS["datasources/prometheus.yml\nname: Prometheus | uid: prom-gpu-lab\nurl: http://prom:9090"]
+    DASH_YML["dashboards/dashboards.yml\nfolder: GPU Lab\npath: /etc/grafana/provisioning/dashboards"]
+    DASH_JSON["dashboards/gpu-node.json\nuid: gpu-node-overview\n4 Panels (VRAM, Util, Temp, Batch Size)"]
+
+    COMPOSE -->|1. Bind mount :ro| DS
+    COMPOSE -->|1. Bind mount :ro| DASH_YML
+    DASH_YML -->|2. Load JSON| DASH_JSON
+    DS -.->|3. Match datasource.uid = prom-gpu-lab| DASH_JSON

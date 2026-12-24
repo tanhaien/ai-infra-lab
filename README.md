@@ -10,7 +10,7 @@ Built with **Infra-as-Code** and **Docs-as-Code** principles—every Docker Comp
 
 ## Visual Architecture & Telemetry
 
-For animated SVG diagrams ready to embed in READMEs, LinkedIn posts, or slide decks, see [docs/diagrams/architecture-animated.svg](docs/diagrams/architecture-animated.svg) and [docs/diagrams/dynamic-batching-animated.svg](docs/diagrams/dynamic-batching-animated.svg).
+> **GitHub Note:** GitHub sanitizes `<animateMotion>` / CSS animations inside raw `<svg>` when viewed directly, so `README.md` uses the Mermaid diagram below for instant rendering while [docs/diagrams/architecture-animated.svg](docs/diagrams/architecture-animated.svg) and [docs/diagrams/dynamic-batching-animated.svg](docs/diagrams/dynamic-batching-animated.svg) are ready to download or open for LinkedIn posts, Notion, and slide decks.
 
 ```mermaid
 flowchart LR
@@ -79,7 +79,7 @@ ai-infra-lab/
 ├── docs/
 │   ├── architecture.md          # Control/Compute plane design & GTX 1050 Ti constraints
 │   ├── troubleshooting.md       # Real-world Bug Postmortems (symptom -> root cause -> fix)
-│   └── diagrams/                # Mermaid (.mmd) + animated SVG diagrams for README/LinkedIn
+│   └── diagrams/                # Mermaid (.mmd), animated SVG, and reference notes
 ├── journal/                     # Dated engineering learning logs
 ├── stage-00-gpu-docker/         # Stage 00: GPU passthrough verification
 ├── stage-01-monitoring/         # Stage 01: Prometheus template + Grafana provisioning
@@ -112,7 +112,7 @@ make bench-triton
 ## Documentation & Logs
 
 * **Architecture & Hardware Notes:** [docs/architecture.md](docs/architecture.md)
-* **Animated Diagrams (LinkedIn / Portfolio Ready):** [docs/diagrams/architecture-animated.svg](docs/diagrams/architecture-animated.svg) · [docs/diagrams/dynamic-batching-animated.svg](docs/diagrams/dynamic-batching-animated.svg)
+* **Animated Diagrams & Visual References:** [docs/diagrams/references.md](docs/diagrams/references.md) · [docs/diagrams/architecture-animated.svg](docs/diagrams/architecture-animated.svg) · [docs/diagrams/dynamic-batching-animated.svg](docs/diagrams/dynamic-batching-animated.svg)
 * **Bug Postmortems (5 Real Incidents):** [docs/troubleshooting.md](docs/troubleshooting.md)
 * **Learning Journal:** [journal/README.md](journal/README.md)
 
